@@ -1,94 +1,79 @@
-# 🛒 QuickMart AI Voice Assistant
+# SoundMart
 
-A complete real-time AI voice bot for supermarkets built with React and Tailwind CSS. This application allows users to interact using natural speech, with the assistant responding conversationally to help with product queries, prices, offers, and store navigation.
+A modern, voice-enabled AI assistant web application built with React and Vite. SoundMart provides an intuitive interface for voice-based interactions with advanced AI models, real-time speech processing, and multilingual support.
 
-## ✨ Features
+## Features
 
-- 🔴 **Real-time Voice Recognition**: Browser-native Web Speech API for speech-to-text
-- 🎯 **Multi-language Support**: Automatic detection of Tamil and English, responds in the same language
-- 🤖 **AI-Powered Responses**: Powered by Groq's fast, free LLM models
-- 🔊 **Natural Voice Synthesis**: Web Speech Synthesis API for high-quality text-to-speech
-- 🎨 **Modern UI**: Clean, responsive design with Tailwind CSS
-- ⚡ **Fast & Efficient**: Near real-time response with minimal latency
-- 🔄 **Continuous Conversation**: Maintains context across interactions
-- 🛑 **Smart Interruption**: Automatically stops speech when user interrupts
-- 📱 **Mobile Friendly**: Fully responsive across all devices
+- **Voice Input**: Real-time speech recognition with continuous listening mode
+- **Text-to-Speech**: Natural language synthesis with voice customization
+- **Multilingual Support**: Automatic language detection and multilingual responses
+- **AI-Powered**: Integration with leading LLM providers (OpenRouter, Groq)
+- **Conversation Context**: Maintains conversation history for contextual exchanges
+- **Fast & Responsive**: Lightning-fast builds and near-instant responses
+- **Modern UI**: Clean, responsive design optimized for all devices
+- **Dark Mode**: Comfortable viewing experience in any environment
 
-## 🏗️ Architecture
-
-```
-src/
-├── services/
-│   ├── speechRecognition.js  # Web Speech API wrapper (continuous mode, silence detection)
-│   ├── textToSpeech.js       # Speech synthesis with voice selection
-│   ├── llmService.js         # Groq API integration with conversation history
-│   └── conversationContext.js # State management for conversation flow
-├── hooks/
-│   └── useVoiceAssistant.js  # Main hook orchestrating all services
-├── components/
-│   ├── Header.jsx            # App header with branding
-│   ├── StatusIndicator.jsx   # Current status display (Listening, Processing, Speaking)
-│   ├── VoiceButton.jsx       # Main microphone button with visual states
-│   ├── TranscriptDisplay.jsx # Live transcript and conversation history
-│   ├── ResponseDisplay.jsx   # Assistant's response with animations
-│   ├── ThinkingIndicator.jsx # Loading states and processing indicators
-│   └── WaveformAnimation.jsx # Audio waveform visual effects (bonus)
-├── utils/
-│   ├── languageDetector.js   # Tamil/English language detection
-│   └── prompts.js            # (combined in languageDetector.js)
-├── App.jsx                   # Main application component
-├── main.jsx                 # React entry point
-└── index.css                # Tailwind + custom animations
-```
-
-## 📋 Data Flow
+## Project Structure
 
 ```
-1. User clicks microphone button
-   ↓
-2. SpeechRecognitionService starts listening (continuous mode)
-   ↓
-3. Speech detected → interim results → final transcript
-   ↓
-4. LanguageDetector identifies language (Tamil/English)
-   ↓
-5. LLMService sends transcript + system prompt to Groq API
-   ↓
-6. API returns response in detected language
-   ↓
-7. TextToSpeechService converts response to speech
-   ↓
-8. Audio plays to user
-   ↓
-9. Conversation context updates and maintains history
-   ↓
-10. Ready for next interaction (continuous loop)
+SoundMart/
+├── src/
+│   ├── components/          # React UI components
+│   │   ├── Header.jsx
+│   │   ├── VoiceButton.jsx
+│   │   ├── ResponseDisplay.jsx
+│   │   ├── TranscriptDisplay.jsx
+│   │   ├── StatusIndicator.jsx
+│   │   ├── ThinkingIndicator.jsx
+│   │   ├── WaveformAnimation.jsx
+│   │   └── LanguageSelector.jsx
+│   ├── hooks/               # Custom React hooks
+│   │   └── useVoiceAssistant.js
+│   ├── services/            # Business logic & API services
+│   │   ├── speechRecognition.js
+│   │   ├── textToSpeech.js
+│   │   ├── llmService.js
+│   │   └── conversationContext.js
+│   ├── utils/               # Utility functions
+│   │   └── languageDetector.js
+│   ├── assets/              # Static images and media
+│   ├── App.jsx              # Root component
+│   ├── main.jsx             # Application entry point
+│   └── index.css            # Global styles
+├── public/                  # Public assets
+├── package.json             # Dependencies and scripts
+├── vite.config.js           # Vite configuration
+├── eslint.config.js         # ESLint rules
+└── index.html               # HTML entry point
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+ installed
 - npm or yarn package manager
-- Modern browser with Web Speech API support (Chrome, Edge, Safari recommended)
+- Modern browser with Web Speech API support (Chrome, Edge, Safari)
 
 ### Installation
 
-1. **Clone and install dependencies**:
+1. **Clone the repository and install dependencies**:
 ```bash
+git clone https://github.com/arun-r-007/SoundMart.git
+cd SoundMart
 npm install
 ```
 
 2. **Configure environment variables**:
-   - Copy `.env.example` to `.env`:
+   - Create a `.env` file in the root directory:
    ```bash
    cp .env.example .env
    ```
-   - Get your free API key from [Groq Console](https://console.groq.com/keys)
-   - Add it to `.env`:
+   - Add your API keys:
    ```env
-   VITE_GROQ_API_KEY=your_groq_api_key_here
+   VITE_OPENROUTER_API_KEY=your_openrouter_key_here
+   VITE_LLM_MODEL=openrouter/meta-llama/llama-2-70b-chat
+   VITE_DEFAULT_LANGUAGE=en
    ```
 
 3. **Start the development server**:
@@ -98,207 +83,198 @@ npm run dev
 
 4. Open your browser to `http://localhost:5173` (or the port shown in terminal)
 
-### Browser Permissions
+### Browser Requirements
 
-The app needs microphone access. When prompted, click **Allow**.
+- Microphone access (you'll be prompted for permission)
+- Modern browser with Web Speech API support
+- For best results, use Chrome or Edge
 
-**Important**: For best Tamil speech recognition, use Chrome or Edge with system language support enabled.
+## � Available Scripts
 
-## 📓 Required Environment Variables
+```bash
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build locally
+npm run preview
+
+# Run ESLint
+npm run lint
+```
+
+## Environment Variables
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `VITE_GROQ_API_KEY` | Groq API key for LLM access | Yes |
-| `VITE_OPENROUTER_API_KEY` | OpenRouter API key (fallback only) | No |
+| `VITE_OPENROUTER_API_KEY` | OpenRouter API key for LLM access | Yes |
+| `VITE_GROQ_API_KEY` | Groq API key (alternative provider) | No |
+| `VITE_LLM_MODEL` | Selected LLM model | Yes |
+| `VITE_DEFAULT_LANGUAGE` | Default language (en, es, fr, etc.) | No |
 
-**Primary**: Get a free API key from [Groq Console](https://console.groq.com/keys) - fast, unlimited, no cost.
+**Getting API Keys:**
+- **OpenRouter**: Sign up at [openrouter.ai](https://openrouter.ai) for API access
+- **Groq**: Get a free key from [console.groq.com](https://console.groq.com/keys)
 
-**Optional Fallback**: You can also add an OpenRouter API key from [openrouter.ai](https://openrouter.ai) as a backup if Groq has issues.
-
-## 💡 Usage Guide
+## Usage
 
 1. **Click the microphone button** to start listening
-2. **Speak naturally** - examples:
-   - *"Where is rice?"*
-   - *"What is the price of milk?"*
-   - *"Show me offers on vegetables"*
-   - *"How much do eggs cost?"*
-   - *"Where can I find sugar?"*
-3. The assistant will **respond in the same language** you used
-4. **Tap again** to stop listening, or simply wait for auto-stop (2 seconds of silence)
-5. Use **"New Conversation"** to start fresh
-6. Use **"Retry Last"** to repeat your last query
-7. **"Stop All"** cancels any ongoing speech
+2. **Speak your query** clearly
+3. The assistant processes your speech and responds in real-time
+4. **Listen to the audio response** or read the text
+5. Click the microphone again to continue the conversation
 
-### Supermarket Use Cases
+### Supported Interactions
 
-The assistant is optimized for:
-- ✅ Product location queries (finding items in store aisles)
-- ✅ Price inquiries for common grocery items
-- ✅ Current offers and discounts
-- ✅ Store navigation (aisle locations, opening hours)
-- ✅ FAQs (store hours, contact info)
+- Natural language questions and commands
+- Multi-turn conversations with context awareness
+- Language-specific responses
+- Voice volume and speed customization
 
-### Store Information (Customizable)
-
-The assistant comes pre-configured with QuickMart's store layout. To customize:
-
-Edit `src/utils/languageDetector.js` and update the `getSystemPrompt()` function with your store's:
-- Store layout/aisle information
-- Current offers and discounts
-- Store hours
-- Contact details
-
-## 🔧 Technical Details
+## Technical Details
 
 ### Speech Recognition
-- **API**: Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`)
+- **API**: Web Speech API (`SpeechRecognition`)
 - **Mode**: Continuous listening with interim results
-- **Silence Detection**: Auto-stops after 2 seconds of silence
-- **Languages**: Tamil (`ta-IN`) and English (`en-US`) with auto-detection
+- **Auto-stop**: Detects silence and stops automatically
+- **Languages**: Supports multiple languages with auto-detection
 
 ### Language Detection
-- Tamil Unicode character range detection
-- Common word lists for both languages
-- Fallback to English if detection is uncertain
-- Updates per conversation, maintains consistency
+- Automatic language detection from user speech
+- Multi-language support for responses
+- Consistent language handling throughout conversation
+- Fallback mechanisms for ambiguous input
 
 ### LLM Integration
-- **Provider**: Groq.com ( blazing fast LPU hardware )
-- **Model**: `llama-3.3-70b-versatile` (default - excellent quality)
-- **Alternatives**: `llama-3.1-8b-instant`, `gemma2-9b-it`
-- **Features**: Conversation history, optimized prompts, short responses (max 150 tokens)
-- **Cost**: Completely free, no rate limits
+- **Supported Providers**: 
+  - OpenRouter: Access to 100+ LLM models
+  - Groq: Ultra-fast inference
+- **Conversation History**: Maintains context across interactions
+- **Response Optimization**: Fine-tuned prompts for better results
+- **Configurable Models**: Easy model switching
 
 ### Text-to-Speech
-- **API**: Web Speech Synthesis (`speechSynthesis`)
-- **Voice Selection**: Auto-selects Tamil or English voices based on language
-- **Rate**: 1.0x (adjustable, configurable in service)
-- **Interruption**: Automatically cancels ongoing speech on new user input
+- **API**: Web Speech Synthesis API
+- **Features**: Multiple voices, adjustable rate and pitch
+- **Interruption**: Cancels ongoing speech on new input
+- **Quality**: Natural-sounding responses
 
-### Performance Optimizations
-- Audio playback cancellation to prevent overlap
-- Speech recognition auto-restart for continuous mode
-- Efficient state management with React hooks
-- Minimal re-renders with proper refs
-- 15-second API timeout with abort controller (Groq is usually faster)
+## Customization
 
-## 🎨 Customization
+### Change AI Provider
 
-### Change Store Information
-
+Edit `src/services/llmService.js`:
 ```javascript
-// src/utils/languageDetector.js
-export function getSystemPrompt(language) {
-  // Customize the store layout, offers, and details here
-}
+// Switch between providers
+const provider = 'openrouter'; // or 'groq'
 ```
 
-### Change Voice Properties
+### Customize Voice Settings
 
+Edit `src/services/textToSpeech.js`:
 ```javascript
-// src/services/textToSpeech.js
-this.rate = 1.0;     // Speed: 0.1-10
-this.pitch = 1.0;    // Pitch: 0-2
-this.volume = 1.0;   // Volume: 0-1
+this.rate = 1.0;      // Speed: 0.1-10
+this.pitch = 1.0;     // Pitch: 0-2
+this.volume = 1.0;    // Volume: 0-1
 ```
 
-### Change Speech Recognition Settings
+### Modify Silence Detection
 
+Edit `src/services/speechRecognition.js`:
 ```javascript
-// src/services/speechRecognition.js
-this.silenceThreshold = 2000; // Silence timeout in ms (default: 2000)
+this.silenceThreshold = 2000; // Milliseconds of silence before stopping
 ```
 
-### Switch LLM Model
-
-```javascript
-// src/services/llmService.js
-const MODELS = {
-  quick: 'llama-3.3-70b-versatile',      // Best quality (default)
-  balanced: 'llama-3.1-8b-instant',     // Fastest response
-  capable: 'gemma2-9b-it'                // Google Gemma 2
-};
-this.model = MODELS.balanced; // Change default
-```
-
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Speech Recognition Not Working
-- Ensure microphone permissions are granted in browser
+- Ensure microphone permissions are granted
 - Check browser console for errors
-- Use Chrome/Edge for best compatibility
-- Ensure site is served over HTTPS or localhost (required for microphone access)
+- Use Chrome or Edge for best compatibility
+- HTTPS or localhost required for microphone access
 
-### No Speech Output
-- Check if text-to-speech is supported in your browser
+### No Audio Output
+- Check if text-to-speech is supported
 - Ensure audio is not muted
-- Some browsers block autoplay - click the button first
-- Check voice availability in console (`textToSpeech.getVoiceCount()`)
+- Check speaker output is enabled
+- Verify browser volume settings
 
-### API Errors
-- Verify your Groq API key is correct in `.env`
-- Groq free tier has no strict limits but may queue during high demand
-- If you see 503, the model is loading - wait a minute and retry
-- Try a different model in `llmService.js` (llama-3.1-8b-instant is fastest)
+### API Connection Issues
+- Verify API keys in `.env` file
+- Check internet connection
+- Ensure API keys are valid and active
+- Try alternative LLM provider
 
-### Tamil Not Working
-- Tamil speech recognition requires Chrome/Edge with Tamil language pack
-- Install Tamil language support in your OS
-- Set system language to include Tamil
-- Check `navigator.languages` in console
-- Tamil TTS may have limited voice options depending on OS
+### Performance Issues
+- Clear browser cache and cookies
+- Disable browser extensions
+- Check network speed and latency
+- Try reducing API request frequency
 
-### Continuous Mode Not Working
-- Some browsers don't support continuous mode
-- Check `this.recognition.continuous` in console
-- If not supported, the app will auto-restart after each result
-- Increase silence threshold if stopping too early
-
-## 📱 Browser Compatibility
+## Browser Compatibility
 
 | Feature | Chrome | Edge | Safari | Firefox |
 |---------|--------|------|--------|---------|
-| Speech Recognition | ✅ | ✅ | ✅ | ❌ |
-| Speech Synthesis | ✅ | ✅ | ✅ | ✅ |
-| Groq API | ✅ | ✅ | ✅ | ✅ |
+| Speech Recognition | Yes | Yes | Yes | No |
+| Speech Synthesis | Yes | Yes | Yes | Yes |
+| API Integration | Yes | Yes | Yes | Yes |
 
-**Recommended**: Chrome or Edge for full functionality including continuous speech recognition.
+**Recommended**: Chrome or Edge for full voice functionality.
 
-## 🎁 Bonus Features Implemented
+## Implemented Features
 
-- ✅ Voice waveform animation while speaking
-- ✅ "Thinking" indicator with processing steps
-- ✅ Conversation history display
-- ✅ Retry last message functionality
-- ✅ Stop all button to cancel ongoing actions
-- ✅ New conversation reset
-- ✅ Smooth animations and visual feedback
-- ✅ Status rings with color coding
-- ✅ Graceful error handling with user-friendly messages
+- Real-time voice recognition and waveform visualization
+- Natural language responses with text-to-speech
+- Conversation history tracking
+- Multilingual support with automatic detection
+- Responsive design for all devices
+- Smooth animations and visual feedback
+- Error handling and graceful degradation
+- Customizable AI models and voice settings
+- Conversation context management
 
-## 📝 License
+## Tech Stack
 
-This project is open source and available for educational purposes.
+- **Frontend**: React 18
+- **Build Tool**: Vite
+- **Styling**: CSS3
+- **APIs**: Web Speech API, REST APIs
+- **LLM Providers**: OpenRouter, Groq
+- **Linting**: ESLint
 
-## 🤝 Contributing
+## License
 
-Feel free to customize this template for your specific supermarket needs:
-- Add inventory database integration
-- Implement payment system
-- Add user accounts with preferences
-- Integrate with actual store layout maps
-- Add product images and details
-- Implement order placement via voice
-- Add multi-user support
+This project is open source and available under the MIT License.
 
-## 🔗 Resources
+## Contributing
 
-- [Web Speech API Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
-- [Groq Console](https://console.groq.com) - Get free API key (blazing fast)
-- [Tailwind CSS](https://tailwindcss.com)
+Contributions are welcome! Feel free to:
+- Fork the repository
+- Create a feature branch
+- Submit a pull request
+- Report issues and suggestions
+
+## Resources
+
+- [Web Speech API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+- [OpenRouter API](https://openrouter.ai)
+- [Groq API](https://groq.com)
 - [React Documentation](https://react.dev)
+- [Vite Documentation](https://vitejs.dev)
+
+## Author
+
+- [arun-r-007](https://github.com/arun-r-007)
+
+## Support
+
+For issues, feature requests, or questions:
+- Open an issue on [GitHub](https://github.com/arun-r-007/SoundMart)
+- Check existing documentation in the project
+- Review troubleshooting section above
 
 ---
 
-Built with ❤️ using React, Tailwind CSS, and Web APIs
+**Made with care for voice-enabled AI interactions**
