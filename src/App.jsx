@@ -39,22 +39,22 @@ function App() {
     <div className="min-h-screen bg-[#0B0E14] text-gray-200 flex flex-col md:flex-row overflow-hidden relative">
       
       {/* Top Bar (Mobile-only branding + Language + Cart) */}
-      <div className="md:absolute md:top-0 md:right-0 md:left-[300px] h-20 px-6 flex items-center justify-between md:justify-end z-20 border-b border-white/5 md:border-none">
+      <div className="md:absolute md:top-0 md:right-0 md:left-75 h-20 px-6 flex items-center justify-between md:justify-end z-20 border-b border-white/5 md:border-none">
         {/* Mobile Branding */}
         <div className="md:hidden flex items-center gap-2">
-          <span className="text-2xl">🛒</span>
+          <img src="/soundmart.png" alt="SoundMart Logo" className="w-10 h-10" />
           <div>
-            <h1 className="text-lg flex tracking-wide font-medium text-emerald-400">QuickMart</h1>
+            <h1 className="text-lg flex tracking-wide font-medium text-emerald-400">SoundMart</h1>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 hidden md:flex">
+        <div className="flex items-center gap-4 md:flex">
           <LanguageToggle 
             currentLanguage={selectedLanguage}
             onLanguageChange={handleLanguageChange}
           />
 
-          <div className="h-8 w-[1px] bg-white/10 mx-2"></div>
+          <div className="h-8 w-px bg-white/10 mx-2"></div>
 
           <div className="flex items-center gap-3 bg-[#13161f] border border-[#212530] px-4 py-1.5 rounded-full">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -78,12 +78,12 @@ function App() {
       )}
 
       {/* Left Sidebar */}
-      <aside className="w-full md:w-[300px] bg-[#0E1117] border-r border-white/5 flex flex-col pt-6 md:h-screen">
+      <aside className="w-full md:w-75 bg-[#0E1117] border-r border-white/5 flex flex-col pt-6 md:h-screen">
         {/* Brand */}
         <div className="px-6 mb-10 hidden md:flex items-start gap-3">
-          <span className="text-3xl">🛒</span>
+          <img src="/soundmart.png" alt="SoundMart Logo" className="w-12 h-12" />
           <div>
-            <h1 className="text-xl tracking-wide font-medium text-emerald-400 leading-none mb-1">QuickMart</h1>
+            <h1 className="text-xl tracking-wide font-medium text-emerald-400 leading-none mb-1">SoundMart</h1>
             <p className="text-[#8b9bb4] text-xs">Voice Shopping Assistant</p>
           </div>
         </div>
@@ -138,7 +138,7 @@ function App() {
             ) : (
               <div className="text-center">
                 <p className="text-gray-500 text-sm leading-relaxed whitespace-pre-line">
-                  Welcome to QuickMart! I'm your voice shopping assistant. What would you like to order today?
+                  Welcome to SoundMart! I'm your voice assistant. What would you like to know?
                 </p>
               </div>
             )}
@@ -147,7 +147,7 @@ function App() {
 
         {/* Sidebar Footer */}
         <div className="hidden md:block p-6 border-t border-white/5 text-[10px] text-gray-600 font-mono text-center">
-          QuickMart v2.0 • Powered by AI • Ready
+          SoundMart v2.0 • Powered by AI • Ready
         </div>
       </aside>
 

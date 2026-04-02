@@ -187,7 +187,7 @@ class LLMService {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${this.openrouterApiKey}`,
         'HTTP-Referer': window.location.origin,
-        'X-Title': 'AI Voice Assistant'
+        'X-Title': 'SoundMart'
       },
       body: JSON.stringify({
         model: OPENROUTER_MODELS.quick,

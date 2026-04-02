@@ -70,16 +70,16 @@ Try these after clicking the microphone:
 ## Project Structure
 
 ```
-ai-voice/
+SoundMart/
 ├── src/
-│   ├── services/           # AI/voice services (now using Groq)
+│   ├── services/           # AI/voice services
 │   ├── components/         # UI components
 │   ├── hooks/             # Voice assistant hook
 │   ├── utils/             # Language detection
 │   └── App.jsx            # Main app
-├── .env.example           # Shows VITE_GROQ_API_KEY
+├── .env.example           # Shows API key requirements
 ├── .env                   # Your API key goes here
-├── README.md              # Full documentation (updated for Groq)
+├── README.md              # Full documentation
 ├── SETUP.md               # This file
 └── package.json           # Dependencies
 ```
@@ -93,14 +93,14 @@ ai-voice/
 
 ## Why Groq?
 
-- ✅ **Completely FREE** (no rate limits)
-- ✅ **Blazing fast** (LPU hardware, <1s responses)
-- ✅ **Great models** (Llama 3.3 70B, Llama 3.1 8B, Gemma 2)
-- ✅ **No credit card needed**
-- ✅ **Production-ready**
+- **Completely FREE** (no rate limits)
+- **Blazing fast** (LPU hardware, <1s responses)
+- **Great models** (Llama 3.3 70B, Llama 3.1 8B, Gemma 2)
+- **No credit card needed**
+- **Production-ready**
 
 Need help? Check the main README.md for detailed documentation.
 
 ---
 
-**QuickMart AI Voice Assistant v1.1 - Powered by Groq 🚀**
+**SoundMart v1.1 - Powered by AI**
