@@ -12,7 +12,7 @@ export function ProductCard({ product, onAdd }) {
           {product.name}
         </h3>
         <div className="mt-2 flex items-baseline gap-1">
-          <span className="text-amber-500 font-bold text-[#e18e38]">₹{product.price}</span>
+          <span className="font-bold text-[#e18e38]">₹{product.price}</span>
           <span className="text-gray-400 text-xs">/ {product.unit}</span>
         </div>
         <div className="mt-1 text-xs text-gray-500">
