@@ -7,6 +7,25 @@ import { textToSpeech } from '../services/textToSpeech.js';
 import { llmService } from '../services/llmService.js';
 import { conversationContext } from '../services/conversationContext.js';
 
+/**
+ * Convert spelled-out numbers back to numerals for display
+ * Works for ALL languages by extracting prices from parentheses format: (₹120)
+ */
+function convertSpelledNumbersToNumerals(text) {
+  let result = text;
+
+  // NEW APPROACH: AI now includes numeric prices in parentheses like (₹120)
+  // Extract and use those directly - works for ALL languages!
+  // Pattern: (₹NUMBER) is kept, rest of text is cleaned of TTS-unfriendly numbers
+
+  // First, preserve all (₹XXX) patterns - these are display values
+  const priceMatches = text.match(/\(₹\d+\)/g) || [];
+  
+  // The result already has (₹XXX) in it, so just return as-is
+  // The TTS will skip reading the parentheses content
+  return result;
+}
+
 export function useVoiceAssistant(selectedLanguage = 'en', onAddToCart = null) {
   const [status, setStatus] = useState('idle'); // idle, listening, processing, speaking
   const [transcript, setTranscript] = useState('');
@@ -120,16 +139,21 @@ export function useVoiceAssistant(selectedLanguage = 'en', onAddToCart = null) {
         }
       }
 
-      // Update state
-      setResponse(llmResponse);
+      // Convert spelled-out numbers back to numerals for display
+      const displayResponse = convertSpelledNumbersToNumerals(llmResponse);
+
+      // Update state - keep original for TTS, use converted for display
+      setResponse(displayResponse);
       conversationContext.addAssistantResponse(llmResponse);
       updateConversationHistory();
 
 
-      // Speak response using EXPLICIT language for TTS
-      if (llmResponse) {
+      // Speak response using EXPLICIT language for TTS (clean text without price symbols)
+      // Remove the (₹XXX) parts so TTS reads clean text in the language
+      const cleanForTTS = llmResponse.replace(/\s*\(₹\d+\)/g, '');
+      if (cleanForTTS.trim()) {
         console.log('Speaking response in language:', detectedLanguage);
-        textToSpeech.speak(llmResponse, detectedLanguage);
+        textToSpeech.speak(cleanForTTS, detectedLanguage);
       }
     } catch (err) {
       console.error('Error processing input:', err);

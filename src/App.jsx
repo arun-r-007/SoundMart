@@ -112,7 +112,7 @@ function App() {
           {/* Transcript / Response Display */}
           <div className="mt-12 w-full max-w-xs mx-auto text-center md:text-left transition-all duration-500">
             {transcript || response ? (
-              <div className="bg-[#151923] border border-[#212530] p-4 rounded-2xl shadow-lg relative h-48 overflow-y-auto hide-scrollbar">
+              <div className="bg-[#151923] border border-[#212530] p-4 rounded-2xl shadow-lg relative h-96 overflow-y-auto hide-scrollbar">
                 
                 {transcript && (
                   <div className="mb-4">

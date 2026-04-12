@@ -20,7 +20,7 @@ const OPENROUTER_MODELS = {
 
 class LLMService {
   constructor(apiKey = null) {
-    this.maxTokens = 100;  // Reduced from 150 for faster responses
+    this.maxTokens = 256;  // Increased for full responses in all languages
     this.temperature = 0.5;  // Reduced from 0.7 for faster/more predictable responses
     this.timeout = 10000;  // Reduced from 15000
     this.conversationHistory = [];
@@ -68,7 +68,26 @@ class LLMService {
   }
 
   /**
-   * Send message - tries Groq first, falls back to OpenRouter
+   * Get current language from conversation context
+   * @returns {string}
+   */
+  getCurrentLanguage() {
+    return window.conversationContext?.currentLanguage || 'en';
+  }
+
+  /**
+   * Check if language needs OpenRouter (non-Groq optimized languages)
+   * @param {string} lang - Language code
+   * @returns {boolean}
+   */
+  isOpenRouterPreferred(lang) {
+    // Indian languages work better with OpenRouter's multilingual models
+    const indianLanguages = ['ta', 'te', 'hi', 'kn', 'ml', 'mr', 'gu', 'bn', 'pa'];
+    return indianLanguages.includes(lang);
+  }
+
+  /**
+   * Send message - uses language-specific API strategy
    * @param {string} message - User message
    * @param {string} context - System context
    * @param {boolean} isNewConversation - Reset history flag
@@ -112,7 +131,25 @@ class LLMService {
       content: message
     });
 
-    // Try Groq first (faster, more stable)
+    // Get current language
+    const currentLang = this.getCurrentLanguage();
+    const preferOpenRouter = this.isOpenRouterPreferred(currentLang);
+
+    // Strategy: For Indian languages, use OpenRouter directly (better multilingual support)
+    if (preferOpenRouter && this.openrouterApiKey) {
+      try {
+        console.log(`🚀 Using OpenRouter for ${currentLang} (better multilingual support)...`);
+        const response = await this.callOpenRouterAPI(messages);
+        this.lastUsedProvider = 'openrouter';
+        this.updateHistory(message, response);
+        return response;
+      } catch (error) {
+        console.warn('⚠️ OpenRouter failed:', error.message);
+        // Fall through to Groq as fallback
+      }
+    }
+
+    // Try Groq first for English and supported languages (faster, more stable)
     if (this.groqApiKey) {
       try {
         console.log('🚀 Trying Groq API...');
