@@ -1,5 +1,5 @@
-// LLM Service using OpenRouter (primary) with Groq fallback
-// OpenRouter better handles multilingual languages like Tamil
+// LLM Service using Groq API (primary) with OpenRouter fallback
+// Groq is more stable and faster for this use case
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
@@ -22,10 +22,10 @@ class LLMService {
   constructor(apiKey = null) {
     this.maxTokens = 100;  // Reduced from 150 for faster responses
     this.temperature = 0.5;  // Reduced from 0.7 for faster/more predictable responses
-    this.timeout = 15000;  // Increased for multilingual request handling
+    this.timeout = 10000;  // Reduced from 15000
     this.conversationHistory = [];
     this.maxHistory = 5;  // Reduced from 10 for faster processing
-    this.lastUsedProvider = 'openrouter'; // Track which provider worked last
+    this.lastUsedProvider = 'groq'; // Track which provider worked last
     this._groqKeyCache = null;
     this._openrouterKeyCache = null;
   }
@@ -112,30 +112,30 @@ class LLMService {
       content: message
     });
 
-    // Try OpenRouter first (better for multilingual like Tamil)
-    if (this.openrouterApiKey) {
-      try {
-        console.log('🚀 Trying OpenRouter API (best for multilingual)...');
-        const response = await this.callOpenRouterAPI(messages);
-        this.lastUsedProvider = 'openrouter';
-        this.updateHistory(message, response);
-        return response;
-      } catch (error) {
-        console.warn('⚠️ OpenRouter failed:', error.message);
-        // Fall through to Groq
-      }
-    }
-
-    // Fall back to Groq (faster but limited multilingual support)
+    // Try Groq first (faster, more stable)
     if (this.groqApiKey) {
       try {
-        console.log('🚀 Trying Groq API (fallback)...');
+        console.log('🚀 Trying Groq API...');
         const response = await this.callGroqAPI(messages);
         this.lastUsedProvider = 'groq';
         this.updateHistory(message, response);
         return response;
       } catch (error) {
-        console.error('❌ Groq failed:', error.message);
+        console.warn('⚠️ Groq failed:', error.message);
+        // Fall through to OpenRouter
+      }
+    }
+
+    // Fall back to OpenRouter
+    if (this.openrouterApiKey) {
+      try {
+        console.log('🚀 Trying OpenRouter API...');
+        const response = await this.callOpenRouterAPI(messages);
+        this.lastUsedProvider = 'openrouter';
+        this.updateHistory(message, response);
+        return response;
+      } catch (error) {
+        console.error('❌ OpenRouter failed:', error.message);
         throw error;
       }
     }
